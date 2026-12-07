@@ -82,7 +82,7 @@
           <td>
             {% for ta in row.tutors %}
               <div class="mb-1">
-                <span class="fw-semibold">{{ ta.tutor.name }}</span>
+                <span class="fw-semibold">{% if user.is_staff %}{{ ta.tutor.name }} (T-{{ ta.tutor.id|stringformat:"02d" }}){% else %}T-{{ ta.tutor.id|stringformat:"02d" }}{% endif %}</span>
                 {% if ta.remaining_seats > 0 %}
                   <span class="badge bg-success">残{{ ta.remaining_seats }}席</span>
                 {% else %}

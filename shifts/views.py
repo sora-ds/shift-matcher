@@ -94,7 +94,7 @@ def export_shifts_csv(request):
     for row in context['slot_rows']:
         slot = row['slot']
         tutors_str = ' / '.join(
-            f"{ta.tutor.name}(残{ta.remaining_seats})"
+            (f"{ta.tutor.name}(T-{ta.tutor.id:02d})(残{ta.remaining_seats})" if is_staff else f"T-{ta.tutor.id:02d}(残{ta.remaining_seats})")
             for ta in row['tutors']
         )
         students_parts = []
